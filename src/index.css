@@ -1,0 +1,119 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: #0f0f1a;
+  color: #e2e8f0;
+  overflow-x: hidden;
+}
+
+:root {
+  --primary: #00d09c;
+  --danger: #ef4444;
+  --warning: #f59e0b;
+  --bg-card: #1a1a2e;
+  --bg-secondary: #16213e;
+  --border: rgba(255, 255, 255, 0.08);
+  --text-muted: #94a3b8;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: #1a1a2e;
+}
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* Custom animations */
+@keyframes ticker {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+.ticker-animation {
+  animation: ticker 30s linear infinite;
+}
+
+/* Green/Red glow effects */
+.glow-green {
+  box-shadow: 0 0 20px rgba(0, 208, 156, 0.15);
+}
+.glow-red {
+  box-shadow: 0 0 20px rgba(239, 68, 68, 0.15);
+}
+
+/* Card hover effect */
+.card-hover {
+  transition: all 0.2s ease;
+}
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* Number animations */
+.number-up {
+  animation: flash-green 0.5s ease;
+}
+.number-down {
+  animation: flash-red 0.5s ease;
+}
+@keyframes flash-green {
+  0% { color: #00d09c; }
+  100% { color: inherit; }
+}
+@keyframes flash-red {
+  0% { color: #ef4444; }
+  100% { color: inherit; }
+}
+
+/* Recharts custom styles */
+.recharts-tooltip-wrapper {
+  outline: none;
+}
+.custom-tooltip {
+  background: #1e2a3a;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  padding: 10px 14px;
+}
+
+/* Button styles */
+.btn-primary {
+  @apply bg-brand-primary text-black font-semibold px-6 py-2.5 rounded-lg hover:bg-opacity-90 transition-all duration-200 active:scale-95;
+}
+.btn-danger {
+  @apply bg-red-500 text-white font-semibold px-6 py-2.5 rounded-lg hover:bg-red-600 transition-all duration-200 active:scale-95;
+}
+.btn-outline {
+  @apply border border-white/20 text-slate-300 font-medium px-6 py-2.5 rounded-lg hover:bg-white/5 transition-all duration-200;
+}
+
+/* Input styles */
+.input-dark {
+  @apply bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-brand-primary/50 transition-colors;
+}
+
+/* Tab styles */
+.tab-active {
+  @apply text-brand-primary border-b-2 border-brand-primary;
+}
+.tab-inactive {
+  @apply text-slate-400 border-b-2 border-transparent hover:text-slate-200;
+}
